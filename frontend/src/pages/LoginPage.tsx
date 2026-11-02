@@ -59,11 +59,8 @@ export function LoginPage() {
 
       <div className="relative w-full max-w-[420px]">
         <div className="mb-8 flex flex-col items-center text-center">
-          <img src={logo} alt="" className="mb-4 h-16 w-16 rounded-2xl shadow-[0_16px_40px_-16px_rgba(139,156,255,0.85)]" />
-          <h1 className="text-3xl font-semibold tracking-tight">
-            Code<span className="text-[color:var(--color-accent-primary)]">Healer</span>
-          </h1>
-          <p className="mt-1.5 text-sm text-[color:var(--color-text-400)]">Automated bug-fix pipeline</p>
+          <img src={logo} alt="CodeHealer" className="h-auto w-full max-w-[380px] object-contain" />
+          <p className="mt-3 text-sm text-[color:var(--color-text-400)]">Automated bug-fix pipeline</p>
         </div>
 
         <form
@@ -74,10 +71,11 @@ export function LoginPage() {
             <button
               type="button"
               onClick={() => switchMode('signin')}
-              className={`flex-1 rounded-xl px-3 py-2 text-sm font-medium transition-colors ${
+              aria-current={!creating ? 'page' : undefined}
+              className={`flex-1 rounded-xl px-3 py-2 text-sm transition-colors ${
                 !creating
-                  ? 'bg-[color:var(--color-accent-primary)]/16 text-[color:var(--color-text-100)]'
-                  : 'text-[color:var(--color-text-400)] hover:text-[color:var(--color-text-100)]'
+                  ? 'bg-[color:var(--color-accent-primary)] font-semibold text-[color:var(--color-on-accent)] shadow-[0_8px_18px_-12px_color-mix(in_srgb,var(--color-accent-primary)_80%,transparent)]'
+                  : 'font-medium text-[color:var(--color-text-400)] hover:text-[color:var(--color-text-100)]'
               }`}
             >
               Sign in
@@ -85,10 +83,11 @@ export function LoginPage() {
             <button
               type="button"
               onClick={() => switchMode('create')}
-              className={`flex-1 rounded-xl px-3 py-2 text-sm font-medium transition-colors ${
+              aria-current={creating ? 'page' : undefined}
+              className={`flex-1 rounded-xl px-3 py-2 text-sm transition-colors ${
                 creating
-                  ? 'bg-[color:var(--color-accent-primary)]/16 text-[color:var(--color-text-100)]'
-                  : 'text-[color:var(--color-text-400)] hover:text-[color:var(--color-text-100)]'
+                  ? 'bg-[color:var(--color-accent-primary)] font-semibold text-[color:var(--color-on-accent)] shadow-[0_8px_18px_-12px_color-mix(in_srgb,var(--color-accent-primary)_80%,transparent)]'
+                  : 'font-medium text-[color:var(--color-text-400)] hover:text-[color:var(--color-text-100)]'
               }`}
             >
               Create account

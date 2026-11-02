@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { NavLink, Outlet } from 'react-router-dom';
+import { Link, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../lib/auth';
 import { ThemeToggle } from '../lib/theme';
 import type { PageKey } from '../lib/types';
@@ -15,6 +15,7 @@ const NAV_ITEMS: { to: string; label: string; page: PageKey; icon: ReactNode }[]
 
 export function Layout() {
   const { username, pageAccess, logout } = useAuth();
+  const { pathname } = useLocation();
   const visibleNavItems = NAV_ITEMS.filter((item) => pageAccess === null || pageAccess.includes(item.page));
   const initials = (username ?? '?')
     .split(/[\s._-]+/)
@@ -26,32 +27,31 @@ export function Layout() {
   return (
     <div className="app-shell text-[color:var(--color-text-100)]">
       <aside className="app-sidebar">
-        <div className="flex items-center gap-3 px-5 pb-2 pt-5">
-          <img src={logo} alt="" className="h-10 w-10 rounded-xl" />
-          <div className="min-w-0">
-            <p className="text-[15px] font-semibold tracking-tight">
-              Code<span className="text-[color:var(--color-accent-primary)]">Healer</span>
-            </p>
-            <p className="text-[11px] text-[color:var(--color-text-600)]">Governed fixes</p>
-          </div>
+        <div className="px-3 pb-2 pt-4">
+          <img src={logo} alt="CodeHealer" className="h-auto w-full object-contain" />
         </div>
         <nav className="mt-3 flex flex-1 flex-col gap-1 overflow-y-auto px-3">
-          {visibleNavItems.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              className={({ isActive }) =>
-                `flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
-                  isActive
-                    ? 'bg-[color:var(--color-accent-primary)]/14 text-[color:var(--color-text-100)] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-accent-primary)_35%,transparent)] [&_svg]:text-[color:var(--color-accent-primary)]'
-                    : 'text-[color:var(--color-text-400)] wash-hover hover:text-[color:var(--color-text-100)]'
-                }`
-              }
-            >
-              {item.icon}
-              {item.label}
-            </NavLink>
-          ))}
+          {visibleNavItems.map((item) => {
+            const active =
+              item.to === '/dashboard'
+                ? pathname === '/dashboard' || pathname.startsWith('/jobs/')
+                : pathname === item.to || pathname.startsWith(`${item.to}/`);
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                aria-current={active ? 'page' : undefined}
+                className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm transition-colors ${
+                  active
+                    ? 'bg-[color:var(--color-accent-primary)] font-semibold text-[color:var(--color-on-accent)] shadow-[0_10px_22px_-12px_color-mix(in_srgb,var(--color-accent-primary)_85%,transparent)] [&_svg]:text-[color:var(--color-on-accent)]'
+                    : 'font-medium text-[color:var(--color-text-400)] wash-hover hover:text-[color:var(--color-text-100)]'
+                }`}
+              >
+                {item.icon}
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
         <div className="p-3">
           <ThemeToggle className="mb-2 w-full" />
