@@ -491,7 +491,6 @@ export function AdminPage() {
   return (
       <div className="mx-auto flex max-w-3xl flex-col gap-6">
         <div>
-          <p className="eyebrow">Control plane</p>
           <h1 className="page-title">Admin</h1>
           <p className="mt-1 text-sm text-[color:var(--color-text-400)]">
             Fixer (GPT or Claude), concurrency, polling, user access, and new projects. For Zoho

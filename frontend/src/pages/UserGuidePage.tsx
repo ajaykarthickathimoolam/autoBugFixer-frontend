@@ -23,7 +23,6 @@ export function UserGuidePage() {
   return (
       <div className="mx-auto flex max-w-3xl flex-col gap-6">
         <div>
-          <p className="eyebrow">Setup</p>
           <h1 className="page-title">User Guide</h1>
           <p className="mt-1 text-sm text-[color:var(--color-text-400)]">Setup for the fixer, ticket host, notifications, and the trust controls CodeHealer actually implements</p>
         </div>

@@ -51,21 +51,18 @@ export function LoginPage() {
   const creating = mode === 'create';
 
   return (
-    <div className="bg-app-wallpaper relative flex min-h-screen items-center justify-center px-5 py-12">
+    <div className="relative flex min-h-screen items-center justify-center bg-[color:var(--color-bg-950)] px-5 py-12">
       <ThemeToggle className="absolute right-4 top-4" />
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute left-1/2 top-1/3 h-72 w-72 -translate-x-1/2 rounded-full bg-[color:var(--color-accent-primary)]/20 blur-3xl" />
-      </div>
 
       <div className="relative w-full max-w-[420px]">
-        <div className="mb-8 flex flex-col items-center text-center">
-          <img src={logo} alt="CodeHealer" className="h-auto w-full max-w-[380px] object-contain" />
-          <p className="mt-3 text-sm text-[color:var(--color-text-400)]">Automated bug-fix pipeline</p>
+        <div className="mb-6 flex flex-col items-center text-center">
+          <img src={logo} alt="CodeHealer" className="h-28 w-auto object-contain" />
+          <p className="mt-2 text-sm text-[color:var(--color-text-400)]">Fix, review, and open a pull request</p>
         </div>
 
         <form
           onSubmit={handleSubmit}
-          className="glow-border rounded-3xl p-7 backdrop-blur-md"
+          className="glow-border rounded-3xl p-7"
         >
           <div className="mb-6 flex gap-1 rounded-2xl border border-[color:var(--color-border-800)] bg-[color:var(--color-bg-950)]/50 p-1">
             <button
@@ -154,7 +151,7 @@ export function LoginPage() {
           <button
             type="submit"
             disabled={loading || (creating && (!username.trim() || password.length < 8 || !confirmPassword))}
-            className="w-full rounded-xl bg-[color:var(--color-accent-primary)] px-4 py-2.5 text-sm font-semibold text-[color:var(--color-on-accent)] shadow-[0_10px_30px_-12px_rgba(139,156,255,0.9)] transition-opacity hover:opacity-90 disabled:opacity-50"
+            className="btn-brand w-full rounded-xl px-4 py-2.5 text-sm font-semibold disabled:cursor-not-allowed"
           >
             {loading ? (creating ? 'Creating account…' : 'Signing in…') : creating ? 'Create account' : 'Sign in'}
           </button>

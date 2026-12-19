@@ -87,8 +87,9 @@ public class ZohoConnectionTestService {
         String accessToken = response.path("access_token").asText(null);
         String refreshToken = response.path("refresh_token").asText(null);
         if (accessToken == null || refreshToken == null) {
-            throw new IllegalStateException("Zoho did not return both an access and refresh token: " + response
-                    + " (the code may already have been used - generate a fresh one and try again)");
+            throw new IllegalStateException("Zoho omitted an access or refresh token. "
+                    + response
+                    + " The authorization code may already have been used; generate a fresh one and try again.");
         }
         return new TokenPair(accessToken, refreshToken);
     }

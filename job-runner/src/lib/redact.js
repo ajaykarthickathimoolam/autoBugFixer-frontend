@@ -10,6 +10,8 @@ export function redactSecrets(text) {
       .replace(/\bghp_[A-Za-z0-9]{16,}\b/g, 'ghp_***')
       .replace(/\bghs_[A-Za-z0-9]{16,}\b/g, 'ghs_***')
       .replace(/\bghu_[A-Za-z0-9]{16,}\b/g, 'ghu_***')
+      .replace(/\bgho_[A-Za-z0-9]{16,}\b/g, 'gho_***')
+      .replace(/\bghr_[A-Za-z0-9]{16,}\b/g, 'ghr_***')
       .replace(/\bgithub_pat_[A-Za-z0-9_]{16,}\b/g, 'github_pat_***')
       .replace(/\bAKIA[0-9A-Z]{16}\b/g, 'AKIA***')
       .replace(/\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b/g, '[redacted jwt]')

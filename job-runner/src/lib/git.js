@@ -26,6 +26,11 @@ function fail(label, result) {
       `${label}: GitHub rejected the SSH key. On the project, add a personal access token or GitHub App, or add the matching public key as a deploy key. This project has no token, so git@ URLs cannot clone.`
     );
   }
+  if (/Permission to .+ denied to /i.test(detail)) {
+    throw new Error(
+      `${label}: GitHub refused the write because the SSH key belongs to a different account. Add a personal access token or GitHub App for the repository owner on the project.`
+    );
+  }
   throw new Error(`${label}: ${detail}`);
 }
 
@@ -151,11 +156,11 @@ export async function remoteHead(repoUrl, branchName, gitEnv, fallbackGitEnv) {
   return line ? line.split(/\s+/)[0] : null;
 }
 
-export async function pushBranch(taskPath, branchName, remoteUrl, gitEnv, fallbackGitEnv) {
-  const setUrl = await gitCmd(['-C', taskPath, 'remote', 'set-url', 'origin', remoteUrl], gitEnv, fallbackGitEnv);
+export async function pushBranch(taskPath, branchName, remoteUrl, gitEnv) {
+  const setUrl = await gitCmd(['-C', taskPath, 'remote', 'set-url', 'origin', remoteUrl], gitEnv);
   if (setUrl.code !== 0) fail('remote set-url failed', setUrl);
   const refspec = `HEAD:refs/heads/${branchName}`;
-  const result = await gitCmd(['-C', taskPath, 'push', '-u', 'origin', refspec], gitEnv, fallbackGitEnv);
+  const result = await gitCmd(['-C', taskPath, 'push', '-u', 'origin', refspec], gitEnv);
   if (result.code === 0) {
     return;
   }
@@ -164,15 +169,14 @@ export async function pushBranch(taskPath, branchName, remoteUrl, gitEnv, fallba
   if (!/\[rejected\]|non-fast-forward|fetch first/i.test(detail)) {
     fail('push failed', result);
   }
-  const fetched = await gitCmd(['-C', taskPath, 'fetch', 'origin', `refs/heads/${branchName}`], gitEnv, fallbackGitEnv);
+  const fetched = await gitCmd(['-C', taskPath, 'fetch', 'origin', `refs/heads/${branchName}`], gitEnv);
   if (fetched.code !== 0) fail('push failed', result);
   const expectedResult = await run('git', ['-C', taskPath, 'rev-parse', 'FETCH_HEAD']);
   if (expectedResult.code !== 0) fail('push failed', expectedResult);
   const expected = expectedResult.stdout.trim();
   const forced = await gitCmd(
       ['-C', taskPath, 'push', '-u', `--force-with-lease=refs/heads/${branchName}:${expected}`, 'origin', refspec],
-      gitEnv,
-      fallbackGitEnv
+      gitEnv
   );
   if (forced.code !== 0) fail('push failed', forced.code ? forced : result);
 }

@@ -70,15 +70,15 @@ test('prefers a token over an SSH key so git@ URLs clone over HTTPS', async () =
   }
 });
 
-test('SSH-only auth retries with the machine agent when sandbox is not required', async () => {
+test('SSH-only auth uses the stored key when a sandbox is required', async () => {
   const ssh = '-----BEGIN OPENSSH PRIVATE KEY-----\nAAAA\n-----END OPENSSH PRIVATE KEY-----\n';
   const previous = process.env.CODEHEALER_REQUIRE_SANDBOX;
-  delete process.env.CODEHEALER_REQUIRE_SANDBOX;
+  process.env.CODEHEALER_REQUIRE_SANDBOX = 'true';
   const auth = await createGitAuth({ githubSshPrivateKey: ssh, githubPat: '' });
   try {
     assert.equal(auth.resolveUrl('git@github.com:org/repo.git'), 'git@github.com:org/repo.git');
     assert.match(auth.gitEnv.GIT_SSH_COMMAND, /IdentitiesOnly=yes/);
-    assert.equal(auth.fallbackGitEnv.GIT_SSH_COMMAND, undefined);
+    assert.equal(auth.fallbackGitEnv, null);
   } finally {
     await auth.cleanup();
     if (previous === undefined) delete process.env.CODEHEALER_REQUIRE_SANDBOX;
@@ -96,4 +96,10 @@ test('secret scan ignores PEM placeholders and regex sources', () => {
     '-----END OPENSSH PRIVATE KEY-----',
   ].join('\n');
   assert.deepEqual(secretPatternIds(leaked), ['private-key']);
+});
+
+test('secret scan ignores token in error-message concatenation', () => {
+  const java = 'throw new IllegalStateException("Zoho did not return both an access and refresh token: " + response + " try again");';
+  assert.deepEqual(secretPatternIds(java), []);
+  assert.deepEqual(secretPatternIds('api_key = "sk_live_abcdefghijklmnop"'), ['generic-secret']);
 });

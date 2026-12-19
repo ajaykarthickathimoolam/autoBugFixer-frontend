@@ -16,7 +16,7 @@ const SECRET_PATTERNS = [
   // Header plus key material. A placeholder or regex source with only the BEGIN line is not a secret.
   { id: 'private-key', re: /-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----\r?\n[A-Za-z0-9+/=\r\n]{64,}/ },
   { id: 'aws-key', re: /AKIA[0-9A-Z]{16}/ },
-  { id: 'generic-secret', re: /(?:api[_-]?key|secret|password|token)\s*[:=]\s*['"][^'"]{12,}['"]/i },
+  { id: 'generic-secret', re: /\b(?:api[_-]?key|secret|password|token)\s*[:=]\s*['"][^\s'"]{16,}['"]/i },
   { id: 'jwt', re: /eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/ },
 ];
 

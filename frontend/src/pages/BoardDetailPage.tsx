@@ -30,9 +30,13 @@ export function BoardDetailPage() {
   return (
       <div className="flex flex-col gap-4">
         <div>
-          <Link to="/board" className="text-xs text-[color:var(--color-text-400)] hover:text-[color:var(--color-text-100)]">
-            ← Back to Board
-          </Link>
+          <p className="text-xs text-[color:var(--color-text-400)]">
+            <Link to="/board" className="hover:text-[color:var(--color-text-100)]">
+              Board
+            </Link>
+            <span className="px-1.5">›</span>
+            {board?.projectName ?? 'Tickets'}
+          </p>
           <h1 className="page-title mt-2">{board?.projectName ?? 'Board'}</h1>
         </div>
 

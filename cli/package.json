@@ -1,0 +1,13 @@
+{
+  "name": "@codehealer/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "ch": "./bin/ch.js"
+  },
+  "scripts": {
+    "start": "node ./bin/ch.js",
+    "test": "node --test test/*.test.js"
+  }
+}

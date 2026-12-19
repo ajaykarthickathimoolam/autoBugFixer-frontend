@@ -173,7 +173,7 @@ function shellQuote(value) {
 /**
  * GPT fixer using Azure OpenAI tool calls against the already-cloned task workspace.
  */
-export async function runGptFixer({ cwd, prompt, azure, onLog }) {
+export async function runGptFixer({ cwd, prompt, azure, chat, onLog }) {
   const messages = [
     {
       role: 'system',
@@ -187,14 +187,16 @@ export async function runGptFixer({ cwd, prompt, azure, onLog }) {
   ];
 
   for (let round = 1; round <= MAX_ROUNDS; round++) {
-    const reply = await azureChat({
-      endpoint: azure.endpoint,
-      apiKey: azure.apiKey,
-      apiVersion: azure.apiVersion,
-      deployment: azure.deployment,
-      messages,
-      tools: TOOLS,
-    });
+    const reply = chat
+      ? await chat({ messages, tools: TOOLS })
+      : await azureChat({
+        endpoint: azure.endpoint,
+        apiKey: azure.apiKey,
+        apiVersion: azure.apiVersion,
+        deployment: azure.deployment,
+        messages,
+        tools: TOOLS,
+      });
     addTokens(reply.usage?.prompt_tokens, reply.usage?.completion_tokens);
 
     if (!reply.toolCalls.length) {

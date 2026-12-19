@@ -385,7 +385,7 @@ async function runTaskBody(task) {
         if (resume !== 'PR') {
           await git.commitIfChanges(dir, `Fix ${task.ticketId}: ${task.ticketTitle || 'automated fix'}`);
           throwIfAborted(jobId);
-          await git.pushBranch(dir, branchName, gitAuth.resolveUrl(service.repoUrl), gitEnv, fallbackGitEnv);
+          await git.pushBranch(dir, branchName, gitAuth.resolveUrl(service.repoUrl), gitEnv);
         }
         const idemKey = `pr:${jobId}:${service.serviceId || service.name}`;
         const existing = await lookupIdempotency(idemKey);
@@ -397,7 +397,7 @@ async function runTaskBody(task) {
             base: service.baseBranch,
             title: `Fix ${task.ticketId}: ${task.ticketTitle || 'automated fix'}`,
             body: prBody,
-            pat: task.githubPat,
+            pat: gitEnv.CODEHEALER_GIT_TOKEN || task.githubPat,
           });
           await rememberIdempotency(idemKey, jobId, 'CREATE_PR', prUrl);
         } else {

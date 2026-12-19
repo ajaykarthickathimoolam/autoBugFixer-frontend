@@ -5,22 +5,22 @@ export type ThemeName = 'dark' | 'light';
 const STORAGE_KEY = 'codehealer-theme';
 
 const ThemeContext = createContext<{ theme: ThemeName; toggleTheme: () => void }>({
-  theme: 'dark',
+  theme: 'light',
   toggleTheme: () => {},
 });
 
 function readTheme(): ThemeName {
   try {
-    return localStorage.getItem(STORAGE_KEY) === 'light' ? 'light' : 'dark';
+    return localStorage.getItem(STORAGE_KEY) === 'dark' ? 'dark' : 'light';
   } catch {
-    return 'dark';
+    return 'light';
   }
 }
 
 function applyTheme(theme: ThemeName) {
   document.documentElement.dataset.theme = theme;
   document.documentElement.style.colorScheme = theme;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#f3f5fb' : '#07080d');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#f4f6fb' : '#07080d');
   try {
     localStorage.setItem(STORAGE_KEY, theme);
   } catch {

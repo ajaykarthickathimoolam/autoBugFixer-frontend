@@ -131,14 +131,21 @@ export function JobDetailPage() {
       <div className="mx-auto flex max-w-4xl flex-col gap-6">
         <div className="flex items-start justify-between">
           <div>
-            <Link to="/dashboard" className="text-xs text-[color:var(--color-text-400)] hover:text-[color:var(--color-text-100)]">
-              ← Back to dashboard
-            </Link>
-            <div className="mt-2 flex flex-wrap items-center gap-3">
-              <h1 className="font-mono-brand text-2xl font-semibold tracking-tight">{job.ticketId}</h1>
+            <p className="text-xs text-[color:var(--color-text-400)]">
+              <Link to="/dashboard" className="hover:text-[color:var(--color-text-100)]">
+                Dashboard
+              </Link>
+              <span className="px-1.5">›</span>
+              Ticket Details
+            </p>
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              <h1 className="text-2xl font-semibold tracking-tight">{job.ticketTitle || job.ticketId}</h1>
               <StatusBadge status={job.status} />
             </div>
-            {job.ticketTitle && <p className="mt-1 text-[color:var(--color-text-100)]">{job.ticketTitle}</p>}
+            <p className="mt-1 text-sm text-[color:var(--color-text-400)]">
+              <span className="font-medium text-[color:var(--color-text-100)]">{job.ticketId}</span>
+              {job.projectName ? ` · ${job.projectName}` : ''}
+            </p>
           </div>
           <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
             {PAUSABLE.includes(job.status) && (
@@ -379,7 +386,7 @@ export function JobDetailPage() {
             </div>
         )}
 
-        <div className="glow-border rounded-2xl bg-[color:var(--color-panel-900)]/80 p-6">
+        <div id="changes" className="glow-border scroll-mt-6 rounded-2xl bg-[color:var(--color-panel-900)]/80 p-6">
           <h2 className="mb-2 text-sm font-semibold text-[color:var(--color-text-400)]">What this job did</h2>
           <p className="text-sm text-[color:var(--color-text-100)]">
             Provider: {job.llmProvider || 'Not recorded yet'}
@@ -465,7 +472,7 @@ export function JobDetailPage() {
             </div>
         )}
 
-        <div className="glow-border rounded-2xl bg-[color:var(--color-panel-900)]/80 p-6">
+        <div id="timeline" className="glow-border scroll-mt-6 rounded-2xl bg-[color:var(--color-panel-900)]/80 p-6">
           <h2 className="mb-4 text-sm font-semibold text-[color:var(--color-text-400)]">Timeline</h2>
           {statusHistory.length === 0 && (
               <p className="text-sm text-[color:var(--color-text-600)]">No status history recorded for this job.</p>

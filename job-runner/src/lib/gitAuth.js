@@ -2,6 +2,7 @@ import fs from 'fs/promises';
 import os from 'os';
 import path from 'path';
 import { gitEnvForKey, writeTempKey, cleanupKey } from './ssh.js';
+import { run } from './exec.js';
 
 function looksLikeSshPrivateKey(pem) {
   const text = pem == null ? '' : String(pem);
@@ -51,8 +52,23 @@ export function hostSshFallbackEnv() {
  * and GIT_ASKPASS, so the token never lands in the remote URL or .git/config.
  * An SSH deploy key is used only when no token is present.
  */
+async function localGhToken() {
+  if (process.env.CODEHEALER_REQUIRE_SANDBOX === 'true') {
+    return '';
+  }
+  const result = await run('gh', ['auth', 'token']);
+  if (result.code !== 0) {
+    return '';
+  }
+  const token = (result.stdout || '').trim().split(/\s+/)[0];
+  return /^(gh[pousr]_|github_pat_)/.test(token) ? token : '';
+}
+
 export async function createGitAuth({ githubSshPrivateKey, githubPat }) {
-  const pat = githubPat == null ? '' : String(githubPat).trim();
+  let pat = githubPat == null ? '' : String(githubPat).trim();
+  if (!pat) {
+    pat = await localGhToken();
+  }
   if (pat) {
     return createAskpassAuth(pat);
   }
